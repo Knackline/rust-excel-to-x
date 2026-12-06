@@ -1,0 +1,33 @@
+[package]
+name = "excel-to-x"
+version = "0.1.0"
+edition = "2021"
+description = "Convert Excel (xlsx/xls) files to JSON or ordered row maps. Rust port of knackline/excel-to-x."
+license = "MIT"
+authors = ["RAJKUMAR SAMRA <rajkumarsamra@gmail.com>"]
+repository = "https://github.com/Knackline/rust-excel-to-x"
+readme = "README.md"
+rust-version = "1.89"
+keywords = ["excel", "xlsx", "json", "spreadsheet", "convert"]
+categories = ["parser-implementations", "command-line-utilities"]
+
+[lib]
+name = "excel_to_x"
+path = "src/lib.rs"
+
+[[bin]]
+name = "excel-to-x"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[features]
+default = ["cli"]
+cli = ["dep:clap"]
+
+[dependencies]
+calamine = { version = "0.39", features = ["chrono"] }
+chrono = "0.4"
+clap = { version = "4", features = ["derive"], optional = true }
+indexmap = "2"
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
