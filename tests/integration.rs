@@ -11,7 +11,6 @@ fn fixture(name: &str) -> PathBuf {
 
 #[test]
 fn it_can_convert_excel_to_json() {
-    // Port of PHP ExcelToTest::it_can_convert_excel_to_json
     let output = excel_to_x::json(fixture("single.xlsx")).unwrap();
     assert!(serde_json::from_str::<Value>(&output).is_ok());
 }

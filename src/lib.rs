@@ -1,6 +1,5 @@
 //! Convert Excel (`.xlsx` / `.xls`) files to JSON or ordered row maps.
 //!
-//! Rust port of the Laravel package `knackline/excel-to-x`.
 //! The first row of every sheet is the header; each following row becomes an
 //! object keyed by those headers.
 
@@ -15,17 +14,17 @@ use serde_json::{Map, Value};
 pub use error::{ExcelToError, Result};
 pub use reader::Row;
 
-/// All sheets as rows, always keyed by sheet name (PHP `ExcelTo::collection`).
+/// All sheets as rows, always keyed by sheet name.
 pub fn sheets(path: impl AsRef<Path>) -> Result<IndexMap<String, Vec<Row>>> {
     reader::load_sheets(path.as_ref())
 }
 
-/// All sheets as a JSON object keyed by sheet name (PHP `ExcelTo::array`).
+/// All sheets as a JSON object keyed by sheet name.
 pub fn array(path: impl AsRef<Path>) -> Result<Value> {
     Ok(sheets_to_object(sheets(path)?))
 }
 
-/// JSON string (PHP `ExcelTo::json`).
+/// JSON string.
 ///
 /// A single-sheet workbook yields a plain array of row objects; a workbook with
 /// several sheets yields an object keyed by sheet name.

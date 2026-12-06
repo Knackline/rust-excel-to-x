@@ -149,7 +149,7 @@ fn cell_to_json(cell: &Data) -> Value {
     }
 }
 
-/// Whole numbers become JSON integers (30, not 30.0), as PHP's `json_encode` does.
+/// Whole numbers become JSON integers (30, not 30.0).
 fn float_to_json(f: f64) -> Value {
     if f.fract() == 0.0 && f.abs() < 1e15 {
         Value::from(f as i64)
