@@ -86,7 +86,7 @@ cargo fmt --check
 
 ## Author
 
-RAJKUMAR SAMRA ([rajkumarsamra@gmail.com](mailto:rajkumarsamra@gmail.com))
+RAJKUMAR ([rajkumarsamra@gmail.com](mailto:rajkumarsamra@gmail.com))
 
 ## License
 
